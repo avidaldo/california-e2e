@@ -17,7 +17,7 @@ Independent notebooks that explain a single concept each, with the alternatives 
 - [Cross-validation](cross_validation.ipynb) — k-fold, shuffled folds, the scoring sign convention
 
 **Preprocessing**
-- [Missing values](missing_values.ipynb) — MCAR/MAR/MNAR, deletion, `SimpleImputer`, `KNNImputer`
+- [Missing values](missing_values.ipynb) — why values are missing, deletion, `SimpleImputer` and its indicator, `KNNImputer`
 - [Encoding categorical features](categorical_encoding.ipynb) — `OrdinalEncoder`, `LabelEncoder`, `OneHotEncoder`, `get_dummies`
 - [Feature scaling](feature_scaling.ipynb) — min-max, standard and robust scaling; scaling the target
 - [Heavy-tailed distributions](heavy_tailed_distributions.ipynb) — skewness, which models suffer, the log transform
