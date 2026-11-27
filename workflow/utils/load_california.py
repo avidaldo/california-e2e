@@ -16,14 +16,11 @@ def load_housing_data(filepath="../data/housing.csv",
     
     strat_train_set, strat_test_set = train_test_split(
         housing, test_size=test_size, stratify=housing["income_cat"], random_state=random_state)
-    
-    for set_ in (strat_train_set, strat_test_set):
-        set_.drop("income_cat", axis=1, inplace=True)
-    
-    X_train = strat_train_set.drop("median_house_value", axis=1)
+
+    X_train = strat_train_set.drop(columns=["median_house_value", "income_cat"])
     y_train = strat_train_set["median_house_value"].copy()
-    
-    X_test = strat_test_set.drop("median_house_value", axis=1)
+
+    X_test = strat_test_set.drop(columns=["median_house_value", "income_cat"])
     y_test = strat_test_set["median_house_value"].copy()
     
     

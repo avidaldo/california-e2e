@@ -97,7 +97,7 @@ def get_preprocessing_pipeline(n_clusters, gamma=1.0):
         ("geo", cluster_simil, ["latitude", "longitude"]),
 
         # Categorical features
-        ("cat", cat_pipeline, make_column_selector(dtype_include=object)),
+        ("cat", cat_pipeline, make_column_selector(dtype_include="str")),
     ],
     remainder=default_num_pipeline)  # Remaining columns: housing_median_age
 
@@ -115,8 +115,8 @@ def scale_target(y_train, y_val, y_test):
         tuple: (scaled training data, scaled validation data, scaled test data, scaler)
     """
     y_scaler = StandardScaler()
-    y_train_scaled_np = y_scaler.fit_transform(y_train.values.reshape(-1, 1))
-    y_val_scaled_np = y_scaler.transform(y_val.values.reshape(-1, 1))
-    y_test_scaled_np = y_scaler.transform(y_test.values.reshape(-1, 1))
+    y_train_scaled_np = y_scaler.fit_transform(y_train.to_numpy().reshape(-1, 1))
+    y_val_scaled_np = y_scaler.transform(y_val.to_numpy().reshape(-1, 1))
+    y_test_scaled_np = y_scaler.transform(y_test.to_numpy().reshape(-1, 1))
     
     return y_train_scaled_np, y_val_scaled_np, y_test_scaled_np, y_scaler
